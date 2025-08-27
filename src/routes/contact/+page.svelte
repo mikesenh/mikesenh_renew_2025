@@ -59,14 +59,9 @@
 	}
 </script>
 
-<GlobalMarginX>
-
-  <div class="flex flex-col ">
-  <!-- Main content -->
-  <main class="flex-grow flex flex-col items-center justify-center">
-<div class="relative w-screen overflow-hidden justify-center  ">
+<div class="relative overflow-hidden justify-center">
   <!-- Marquee text behind image -->
-  <div class="absolute top-1/2 w-full transform -translate-y-1/2 z-0">
+  <div class="absolute top-1/2 transform  ">
     <p class="marquee text-center md:text-5xl text-3xl mt-3 font-bold select-none">
       while(alive)&#123;&nbsp;<span style="color:#63bc48">eat(goodFood);</span>&nbsp;<span style="color:#039ede;">sleep(onIt);</span>&nbsp;<span style="color:#fab826;">play(forFun);</span>&nbsp;<span style="color:#e13b3f;">create(withLove);&nbsp;</span>&#125;
     </p>
@@ -92,6 +87,15 @@
 </button>
 </div>
 </div>
+
+<GlobalMarginX>
+
+	
+
+  <div class="flex flex-col ">
+  <!-- Main content -->
+  <main class="flex-grow flex flex-col items-center justify-center">
+
 	<button
 		type="button"
 		on:click={playClickSound}
@@ -233,7 +237,7 @@
 		animation: marquee-rtl 55s linear infinite;
 	}
 
-       @keyframes marquee {
+@keyframes marquee {
     0% { transform: translateX(100%); }
     100% { transform: translateX(-100%); }
   }
