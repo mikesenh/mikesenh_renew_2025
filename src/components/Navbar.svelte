@@ -1,7 +1,7 @@
 <script lang="ts">
 	let isOpen = false;
 
-    let logoSrc = "base/machines.webp";
+    let logoSrc = "/base/machines.webp";
     let sound: HTMLAudioElement | undefined;
     import GlobalMarginX from "./GlobalMarginX.svelte";
     import { page } from '$app/stores';
@@ -14,11 +14,11 @@
   
     // Functions to handle the image hover effects
     function handleMouseOver() {
-      logoSrc = "base/move-machines.webp";
+      logoSrc = "/base/move-machines.webp";
     }
   
     function handleMouseOut() {
-      logoSrc = "base/machines.webp";
+      logoSrc = "/base/machines.webp";
     }
   
     // Function to play the click sound
@@ -62,7 +62,7 @@
 		<div class="hidden lg:flex justify-center gap-6 p-6 mt-2">
         <a href="/about" on:click={playClickSound}  class:underline={$page.url.pathname === '/about'} class="flex flex-col items-center hover:scale-105 transition active:scale-95 cursor-pointer">
             <img
-              src="home/aboutme_icon_1x.webp"
+              src="/home/aboutme_icon_1x.webp"
               alt="About Me Icon"
               class="w-16 mb-2 object-contain"
               style="view-transition-name: aboutme-icon;"
@@ -70,15 +70,15 @@
             <span class="text-lg font-medium">About Mike</span>
           </a>
         <a href="/portfolio" on:click={playClickSound} class:underline={$page.url.pathname === '/portfolio'} class="flex flex-col items-center transition hover:scale-105 active:scale-95">
-          <img src="home/portfolio_icon_1x.webp" alt="Portfolio Icon" class="w-16 mb-2 object-contain" />
-          <span class="text-lg font-medium">Work/Portfolio</span>
+          <img src="/home/portfolio_icon_1x.webp" alt="Portfolio Icon" class="w-16 mb-2 object-contain" />
+          <span class="text-lg font-medium">Work/Projects</span>
         </a>
         <!-- <a href="/services" on:click={playClickSound} class:underline={$page.url.pathname === '/services'} class="flex flex-col items-center transition hover:scale-105 active:scale-95">
-          <img src="home/services_icon_1x.webp" alt="Services Icon" class="w-16 mb-2 object-contain" />
+          <img src="/home/services_icon_1x.webp" alt="Services Icon" class="w-16 mb-2 object-contain" />
           <span class="text-lg font-medium">Services/Skills</span>
         </a> -->
         <a href="/contact" on:click={playClickSound} class:underline={$page.url.pathname === '/contact'} class="flex flex-col items-center transition hover:scale-105 active:scale-95">
-          <img src="home/contact_icon_1x.webp" alt="Contact Icon" class="w-16 mb-2 object-contain" />
+          <img src="/home/contact_icon_1x.webp" alt="Contact Icon" class="w-16 mb-2 object-contain" />
           <span class="text-lg font-medium">Contact Me</span>
         </a>
       </div>

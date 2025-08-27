@@ -1,5 +1,7 @@
 <script lang="ts">
     import Typewriter from 'svelte-typewriter';
+    import Navbar from '../../components/Navbar.svelte';
+    import Footer from '../../components/Footer.svelte';
   let imgSrc = "base/mikesenh_logo.webp";
 
   function handleMouseEnter() {
@@ -48,6 +50,13 @@ let fact = "Thanks! You’ve officially made it onto my “very important humans
   }
 </script>
 
+<div class="h-screen flex flex-col justify-between">
+	<Navbar />
+	<div>
+		
+
+
+
 <div class="flex flex-col ">
   <!-- Main content -->
   <main class="flex-grow flex flex-col items-center justify-center">
@@ -73,7 +82,7 @@ let fact = "Thanks! You’ve officially made it onto my “very important humans
   <img
     src={imgSrc}
     alt=""
-    class="px-5 my-5 sm:h-48 md:h-64 hover:scale-105 transition active:scale-95 select-none bg-transparent border-none p-0 m-0 focus:outline-none"
+    class="px-5 my-5 cursor-pointer sm:h-48 md:h-64 hover:scale-105 transition active:scale-95 select-none bg-transparent border-none p-0 m-0 focus:outline-none"
     draggable="false"
   />
 </button>
@@ -95,6 +104,10 @@ let fact = "Thanks! You’ve officially made it onto my “very important humans
 
 </main>
 
+</div>
+
+	</div>
+	<Footer />
 </div>
 
 <style>

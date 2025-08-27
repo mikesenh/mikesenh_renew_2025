@@ -8,20 +8,23 @@
 
 	import { page } from '$app/stores';
 	import { derived } from 'svelte/store';
-	const isHome = derived(page, $page => $page.url.pathname === '/');
+	const hideLayout = derived(page, $page => {
+		const path = $page.url.pathname;
+		return path === '/' || path === '/thank-you';
+	});
 </script>
 
 <svelte:head>
 	<link rel="icon" href={favicon} />
 </svelte:head>
 
-{#if !$isHome}
+{#if !$hideLayout}
 	<Navbar />
 {/if}
 
 {@render children?.()}
 
-{#if !$isHome}
+{#if !$hideLayout}
 	<Footer />
 {/if}
 

@@ -1,4 +1,14 @@
 <script lang="ts">
+
+    let imgSrc = "base/mikesenh_logo.webp";
+
+  function handleMouseEnter() {
+    imgSrc = "base/mikesenh_logo.webp";
+  }
+
+  function handleMouseLeave() {
+    imgSrc = "base/mikesenh_logo.webp";
+  }
 	import GlobalMarginX from '../../components/GlobalMarginX.svelte';
 
 	import Typewriter from 'svelte-typewriter';
@@ -28,6 +38,12 @@
 		}
 	}
 
+	// Add a handleClick function (currently does nothing, customize as needed)
+	function handleClick() {
+		// Example: show an alert or fetch a random fact
+		// alert('Image clicked!');
+	}
+
 	let sound: HTMLAudioElement | undefined;
 
 	// Runs only in the browser
@@ -44,32 +60,64 @@
 </script>
 
 <GlobalMarginX>
+
+  <div class="flex flex-col ">
+  <!-- Main content -->
+  <main class="flex-grow flex flex-col items-center justify-center">
+<div class="relative w-screen overflow-hidden justify-center  ">
+  <!-- Marquee text behind image -->
+  <div class="absolute top-1/2 w-full transform -translate-y-1/2 z-0">
+    <p class="marquee text-center md:text-5xl text-3xl mt-3 font-bold select-none">
+      while(alive)&#123;&nbsp;<span style="color:#63bc48">eat(goodFood);</span>&nbsp;<span style="color:#039ede;">sleep(onIt);</span>&nbsp;<span style="color:#fab826;">play(forFun);</span>&nbsp;<span style="color:#e13b3f;">create(withLove);&nbsp;</span>&#125;
+    </p>
+  </div>
+
+<!-- Fully opaque centered image on top -->
+<div class="relative flex justify-center">
+  <button
+  type="button"
+  class="p-0 border-none bg-transparent"
+  on:mouseenter={handleMouseEnter}
+  on:mouseleave={handleMouseLeave}
+  
+  on:click={handleClick}
+  aria-label="Logo"
+>
+  <img
+    src={imgSrc}
+    alt=""
+    class="px-5 my-5 sm:h-48 md:h-64 transition select-none bg-transparent border-none p-0 m-0 focus:outline-none"
+    draggable="false"
+  />
+</button>
+</div>
+</div>
 	<button
 		type="button"
 		on:click={playClickSound}
-		class="mx-auto block scale-105 cursor-pointer border-none bg-transparent p-0 transition focus:outline-none active:scale-95"
+		class="mx-auto block cursor-pointer border-none bg-transparent p-0 transition focus:outline-none "
 		aria-label="Get a random software fact"
 	>
-		<img
-			src="/contact/mail_move.webp"
-			alt="Animated mail icon, click for a random software fact"
-			class="pointer-events-none w-90 transition sm:w-90 md:mt-20 md:w-90 lg:w-100 xl:w-140"
-			aria-hidden="true"
-		/>
+		
 	</button>
 	<!-- Contact Form Container -->
 	<div class="mx-auto w-full max-w-5xl rounded-xl border-4 border-[#6e6d72] bg-white p-4 shadow-lg">
 		<div class="rounded-lg p-4 md:p-6">
 			<form on:submit={handleSubmit} class="space-y-6">
 				<!-- Title -->
-				<h1 class="mb-6 text-left text-2xl font-bold text-[#6f6e72] sm:text-3xl">
-					<Typewriter mode="loopOnce" cursor={false} element="span">
-						<span>Beam Me Your Thoughts:</span>
-						<span>Contact Me:</span>
-						<span>Your Message → My Inbox:</span>
-					</Typewriter>
-					&nbsp;
-				</h1>
+
+
+  <h1 class="text-2xl font-bold text-[#6f6e72] sm:text-3xl mb-4">
+    <Typewriter mode="loopOnce" cursor={false} element="span">
+      <span>Beam Me Your Thoughts:</span>
+      <span>Contact Me:</span>
+      <span>Your Message → My Inbox:</span>
+    </Typewriter>
+    &nbsp;
+  </h1>
+
+  <!-- Icon on the right (hidden on mobile) -->
+  
 
 				<!-- Name + Email Grid -->
 				<div class="grid grid-cols-1 gap-4 md:grid-cols-2">
@@ -144,6 +192,8 @@
 			</form>
 		</div>
 	</div>
+  </main>
+  </div>
 </GlobalMarginX>
 
 <div class="relative mt-5 flex h-16 w-full items-center overflow-hidden bg-gray-100">
@@ -182,4 +232,14 @@
 		width: max-content;
 		animation: marquee-rtl 55s linear infinite;
 	}
+
+       @keyframes marquee {
+    0% { transform: translateX(100%); }
+    100% { transform: translateX(-100%); }
+  }
+
+  .marquee {
+    animation: marquee 20s linear infinite;
+    white-space: nowrap;
+  }
 </style>
