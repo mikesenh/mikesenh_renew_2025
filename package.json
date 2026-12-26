@@ -41,5 +41,8 @@
 	},
 	"dependencies": {
 		"svelte-typewriter": "^3.2.3"
+	},
+	"overrides": {
+		"tar": "^8.2.1"
 	}
 }
