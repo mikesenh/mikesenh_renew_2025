@@ -1,30 +1,26 @@
 <script lang="ts">
 	import '../app.css';
-	import favicon from '$lib/assets/favicon.svg';
+	import favicon from '#lib/assets/favicon.svg';
 	import Navbar from '../components/Navbar.svelte';
 	import Footer from '../components/Footer.svelte';
 
 	let { children } = $props();
 
-	import { page } from '$app/stores';
-	import { derived } from 'svelte/store';
-	const hideLayout = derived(page, $page => {
-		const path = $page.url.pathname;
-		return path === '/' || path === '/thank-you';
-	});
+	import { page } from '$app/state';
+	const hideLayout = $derived(page.url.pathname === '/' || page.url.pathname === '/thank-you');
 </script>
 
 <svelte:head>
 	<link rel="icon" href={favicon} />
 </svelte:head>
 
-{#if !$hideLayout}
+{#if !hideLayout}
 	<Navbar />
 {/if}
 
 {@render children?.()}
 
-{#if !$hideLayout}
+{#if !hideLayout}
 	<Footer />
 {/if}
 

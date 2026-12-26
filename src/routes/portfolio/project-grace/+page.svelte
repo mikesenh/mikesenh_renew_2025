@@ -1,3 +1,7 @@
+<script lang="ts">
+	import { asset } from '$app/paths';
+</script>
+
 <div class="text-center my-12 mb-24 mx-5">
   <p class="text-lg mb-3">Design +Case Study</p>
   <h1 class="lg:text-6xl text-5xl font-semibold">Grace Company</h1>
@@ -95,7 +99,7 @@
 The data collected from this focus group study guided us in implementing changes on the website, such as optimizing the navigation flow, streamlining the checkout process, and enhancing the product presentation.
     </p>
     <div class="mb-10 flex lg:justify-start justify-center">
-      <a class="text-gray-800 bg-white border-almostwhite text-xl border-4 p-2 px-7 rounded-full border-zinc-700 border-myblue hover:-translate-y-1 hover:drop-shadow-md transition" href="/project/grace/Grace Company - Focus Group.pdf" download><img class="inline" src="/base/icons/download.svg" alt=""> Download Focus Group Research Results
+      <a class="text-gray-800 bg-white border-almostwhite text-xl border-4 p-2 px-7 rounded-full border-zinc-700 border-myblue hover:-translate-y-1 hover:drop-shadow-md transition" href={asset('project/grace/Grace Company - Focus Group.pdf')} download><img class="inline" src="/base/icons/download.svg" alt=""> Download Focus Group Research Results
 		
       </a>
           </div>

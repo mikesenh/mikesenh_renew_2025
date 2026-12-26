@@ -1,9 +1,22 @@
 <script lang="ts">
-    export let img_src = '/project/thumbnail.png'
-    export let img_alt = 'Error 418 : Server Refuse to Brew'
-    export let title_string = 'title_string={?}'
-    export let link_href = 'link_href={?}'
-    export let extra_string = "extra_string={?}";
+    import { resolve } from '$app/paths';
+    import type { RouteId } from '$app/types';
+
+    interface Props {
+      img_src?: string;
+      img_alt?: string;
+      title_string?: string;
+      link_href?: RouteId;
+      extra_string?: string;
+    }
+
+    let {
+      img_src = '/project/thumbnail.png',
+      img_alt = 'Error 418 : Server Refuse to Brew',
+      title_string = 'title_string={?}',
+      link_href = '/portfolio',
+      extra_string = 'extra_string={?}'
+    }: Props = $props();
 
     let sound: HTMLAudioElement | undefined;
 
@@ -12,7 +25,7 @@ if (typeof window !== "undefined" && typeof Audio !== "undefined") {
 	sound = new Audio("/sounds/click.mp3");
 }
 
-export function playClickSound(): void {
+function playClickSound(): void {
 	if (sound) {
 		sound.currentTime = 0;
 		void sound.play(); // void to ignore the returned Promise
@@ -24,7 +37,7 @@ export function playClickSound(): void {
   type="button"
   class="group hover:scale-105 transition bg-white p-5 rounded-2xl drop-shadow-xl w-full text-left"
   aria-label={`View details for ${title_string}`}
-  on:click={playClickSound}
+  onclick={playClickSound}
 >
   <div class="flex justify-between">
     <span>
@@ -32,11 +45,11 @@ export function playClickSound(): void {
       <h2 class="text-2xl font-semibold ">{title_string}</h2>
     </span>
     <a
-      href={link_href}
+      href={resolve(link_href)}
       class="transition scale-110 hover:scale-125"
       aria-label={`Go to ${title_string}`}
-      on:click={playClickSound}
-      on:keydown={(e) => { if (e.key === 'Enter' || e.key === ' ') { playClickSound(); } }}
+      onclick={playClickSound}
+      onkeydown={(e) => { if (e.key === 'Enter' || e.key === ' ') { playClickSound(); } }}
       tabindex="0"
     >
       <img
@@ -50,7 +63,7 @@ export function playClickSound(): void {
   <!-- <p class="text-base border-t-[3px] py-3 mt-3 border-appleblue ">
     {desc_string}
   </p> -->
-  <a href={link_href}>
+  <a href={resolve(link_href)}>
     <div class="img-click-container transition  hover:scale-100">
       <img
         class="rounded-2xl w-full img-click-image"

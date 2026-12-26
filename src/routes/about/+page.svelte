@@ -6,6 +6,7 @@
 
 
 	import { onMount } from 'svelte';
+	import { asset } from '$app/paths';
 
   let sound: HTMLAudioElement;
 
@@ -64,7 +65,7 @@
 			<div class="flex justify-center lg:justify-start gap-6 mt-6">
 				<a
 					onclick={playClickSound}
-					href="/about/Michael Tran Resume.pdf"
+					href={asset('about/Michael Tran Resume.pdf')}
 					class="flex flex-row items-center hover:scale-110 transition-transform cursor-pointer"
 					target="_blank"
   					rel="noopener noreferrer"

@@ -1,9 +1,22 @@
-<script>
-    export let skillname = "skill_words_needed";
-    export let projectname = "project_words_needed";
-    export let alttext = "project_words_needed";
-    export let projectlink = "/portfolio";
-    export let imageSrc = "/project/toys/thumbnail.webp";
+<script lang="ts">
+    import { resolve } from '$app/paths';
+    import type { RouteId } from '$app/types';
+
+    interface Props {
+      skillname?: string;
+      projectname?: string;
+      alttext?: string;
+      projectlink?: RouteId;
+      imageSrc?: string;
+    }
+
+    let {
+      skillname = 'skill_words_needed',
+      projectname = 'project_words_needed',
+      alttext = 'project_words_needed',
+      projectlink = '/portfolio',
+      imageSrc = '/project/toys/thumbnail.webp'
+    }: Props = $props();
 </script>
 
 <div
@@ -14,7 +27,7 @@
 					><p class="text-lg">{skillname}</p>
 					<h2 class="text-2xl font-semibold">{projectname}</h2></span
 				>
-				<a href={projectlink}
+				<a href={resolve(projectlink)}
 					><button class="transition scale-110 hover:scale-125"
 						><img
 							class="transition-color border-greyblack border-[3px] rounded-full p-1"
@@ -25,7 +38,7 @@
 				>
 			</div>
 			<div class="mb-4"></div>
-			<a href={projectlink}
+			<a href={resolve(projectlink)}
 				><div class="img-click-container transition hover:scale-100">
 					<img
 						class="rounded-2xl w-full img-click-image"

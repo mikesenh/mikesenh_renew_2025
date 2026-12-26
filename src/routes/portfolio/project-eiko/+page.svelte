@@ -12,13 +12,13 @@
     <span class="self-start mt-5 mx-2">
       <h2 class="text-2xl font-semibold">Objective</h2>
       <p class="text-lg">
-        This project involved designing a menu for Eiko Cafe, a local restaurant near my home. While the concept is fictional—I haven’t officially reached out to the owners (yet!)—it was an exciting opportunity to showcase my design skills and creativity. I approached this as a passion project, a chance to challenge myself and demonstrate what I’m capable of when given the freedom to explore. It was both fun and rewarding to bring this idea to life, and it reinforced my love for creating practical, visually appealing designs that could exist in the real world.
+        This project involved designing a menu for&nbsp;Eiko Cafe, a local restaurant near my home. While the concept is fictional—I haven’t officially reached out to the owners (yet!)—it was an exciting opportunity to showcase my design skills and creativity. I approached this as a passion project, a chance to challenge myself and demonstrate what I’m capable of when given the freedom to explore. It was both fun and rewarding to bring this idea to life, and it reinforced my love for creating practical, visually appealing designs that could exist in the real world.
       </p>
     </span>
     <span class="self-start mt-5 pr-10 mx-3">
       <h2 class="text-2xl font-semibold">Services</h2>
       <p class="text-lg">
-        Graphic Design<br />
+        Graphic&nbsp;Design<br />
         Branding<br />
       </p>
     </span>
@@ -32,7 +32,7 @@
     </h3>
   </div>
   <p class="mb-12 mt-6 text-lg">
-    For the logo, I drew inspiration from Asian aesthetics while staying true to the restaurant’s identity. The original menu used basic typography without any symbolic elements, so I saw an opportunity to elevate it. I thought, Why not add a crab? Why not inject a bit of fun and personality? My goal was to create something simple and realistic, yet creatively engaging, to reflect the restaurant’s vibe. This exercise wasn’t just about designing a logo—it was about understanding the thought process behind crafting a cohesive menu. From layout to typography, imagery to hierarchy, every detail plays a role in creating an inviting and functional design. It was a rewarding challenge to balance creativity with practicality, and it deepened my appreciation for the art of menu design.
+    For the logo, I drew inspiration from Asian aesthetics while staying true to the restaurant’s identity. The original menu used basic typography without any symbolic elements, so I saw an opportunity to elevate it. I thought,&nbsp;Why not add a crab? Why not inject a bit of fun and personality?&nbsp;My goal was to create something simple and realistic, yet creatively engaging, to reflect the restaurant’s vibe. This exercise wasn’t just about designing a logo—it was about understanding the thought process behind crafting a cohesive menu. From layout to typography, imagery to hierarchy, every detail plays a role in creating an inviting and functional design. It was a rewarding challenge to balance creativity with practicality, and it deepened my appreciation for the art of menu design.
   </p>
   <img
     class="rounded-xl shadow-2xl w-full"
@@ -69,7 +69,7 @@ This decision reflects my belief that good design should be both functional and 
     </h3>
   </div>
   <p class="mb-12 mt-6 text-lg">
-    While the menu draws inspiration directly from the restaurant’s original design, I introduced a few strategic tweaks to enhance its appeal. Adding the Eiko Special at a slightly lower price creates an enticing offer, and incorporating subtle discounts throughout the menu adds a layer of intrigue. These elements work together to create a call to action, encouraging customers to engage—whether it’s trying a new dish or leaving a review. I also prioritized decluttering the layout, taking cues from high-end restaurants that often downplay or subtly hide prices to maintain a sense of elegance. By tucking prices into parentheses or using a more discreet design, I aimed to achieve a classy, refined look. This approach not only elevates the menu’s aesthetic but also allows for flexibility in pricing, where special offers can override the standard prices. It’s a thoughtful blend of functionality and sophistication, inspired by proven design strategies.
+    While the menu draws inspiration directly from the restaurant’s original design, I introduced a few strategic tweaks to enhance its appeal. Adding the&nbsp;Eiko Special&nbsp;at a slightly lower price creates an enticing offer, and incorporating subtle discounts throughout the menu adds a layer of intrigue. These elements work together to create a call to action, encouraging customers to engage—whether it’s trying a new dish or leaving a review. I also prioritized decluttering the layout, taking cues from high-end restaurants that often downplay or subtly hide prices to maintain a sense of elegance. By tucking prices into parentheses or using a more discreet design, I aimed to achieve a classy, refined look. This approach not only elevates the menu’s aesthetic but also allows for flexibility in pricing, where special offers can override the standard prices. It’s a thoughtful blend of functionality and sophistication, inspired by proven design strategies.
   </p>
   <img
     class="rounded-xl shadow-2xl w-full"

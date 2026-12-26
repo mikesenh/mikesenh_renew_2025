@@ -1,10 +1,5 @@
 <script lang="ts">
-import { goto } from '$app/navigation';
-
 import Typewriter from "svelte-typewriter";
-let imgSrc = "/base/machines.webp";
-const hoverSrc = "/base/move-machines.webp"; // this is the hover version
-const defaultSrc = "/base/machines.webp";
 let sound: HTMLAudioElement | undefined;
 
 // Runs only in the browser
@@ -12,46 +7,7 @@ if (typeof window !== "undefined" && typeof Audio !== "undefined") {
 	sound = new Audio("/sounds/click.mp3");
 }
 
-export function playClickSound(): void {
-	if (sound) {
-		sound.currentTime = 0;
-		void sound.play(); // void to ignore the returned Promise
-	}
-}
-
-  let fact = "Please, click on the image above to receive a random fact about software, computers or internet";
-
-  function handleMouseOver() {
-    imgSrc = hoverSrc;
-  }
-
-  function handleMouseOut() {
-    imgSrc = defaultSrc;
-  }
-
-  let isFocused = false;
-
-  function onFocus() {
-    isFocused = true;
-  }
-
-  function onBlur() {
-    isFocused = false;
-  }
-
-  const errorMessages: Record<number, string> = {
-    400: 'Bad Request',
-    401: 'Unauthorized',
-    403: 'Forbidden',
-    404: 'Page Not Found',
-    405: 'Method Not Allowed',
-    408: 'Request Timeout',
-    429: 'Too Many Requests',
-    500: 'Internal Server Error',
-    502: 'Bad Gateway',
-    503: 'Service Unavailable',
-    504: 'Gateway Timeout'
-  };
+  let fact = $state("Please, click on the image above to receive a random fact about software, computers or internet");
 
   function changeFact() {
     const randomNumber = Math.floor(Math.random() * 15) + 1;
@@ -101,13 +57,8 @@ export function playClickSound(): void {
 <div class="relative flex justify-center">
   <button
     type="button"
-    on:click={playClickSound}
     class="px-5 my-5 sm:h-48 md:h-64 hover:scale-105 transition active:scale-95 select-none bg-transparent border-none p-0 m-0 focus:outline-none"
-    on:mouseenter={handleMouseOver}
-          on:mouseleave={handleMouseOut}
-          on:click={handleClick}
-          on:focus={onFocus}
-          on:blur={onBlur}
+    onclick={handleClick}
     aria-label="Play click sound"
     style="background: none; border: none;"
   >
@@ -123,6 +74,7 @@ export function playClickSound(): void {
 </div>
 </div>
 <div class="h-24">
+  <!-- eslint-disable-next-line svelte/no-at-html-tags -- only ever one of the fixed strings above -->
   <p class="text-2xl mx-5 mt-6 sm:mx-20 text-center"> {@html fact} </p>
   ‎ ‎
   <Typewriter mode="loopOnce" cursor={false} element="span">

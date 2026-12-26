@@ -1,23 +1,13 @@
 <script lang="ts">
 
-    let imgSrc = "base/mikesenh_logo.webp";
+    const imgSrc = "base/mikesenh_logo.webp";
 
-  function handleMouseEnter() {
-    imgSrc = "base/mikesenh_logo.webp";
-  }
-
-  function handleMouseLeave() {
-    imgSrc = "base/mikesenh_logo.webp";
-  }
 	import GlobalMarginX from '../../components/GlobalMarginX.svelte';
 
 	import Typewriter from 'svelte-typewriter';
 
-	// Declare fact variable for use in template and functions
-	let fact: string =
-		'Please, click on the image above to receive a random fact about software, computers or internet';
-
 	import { goto } from '$app/navigation';
+	import { resolve } from '$app/paths';
 
 	async function handleSubmit(event: Event) {
 		event.preventDefault();
@@ -32,7 +22,7 @@
 
 		if (response.ok) {
 			// Redirect to SvelteKit thank-you page
-			goto('/thank-you');
+			goto(resolve('/thank-you'));
 		} else {
 			alert('There was an error sending your message.');
 		}
@@ -51,7 +41,7 @@
 		sound = new Audio('/sounds/click.mp3');
 	}
 
-	export function playClickSound(): void {
+	function playClickSound(): void {
 		if (sound) {
 			sound.currentTime = 0;
 			void sound.play(); // void to ignore the returned Promise
@@ -72,10 +62,7 @@
   <button
   type="button"
   class="p-0 border-none bg-transparent"
-  on:mouseenter={handleMouseEnter}
-  on:mouseleave={handleMouseLeave}
-  
-  on:click={handleClick}
+  onclick={handleClick}
   aria-label="Logo"
 >
   <img
@@ -98,7 +85,7 @@
 
 	<button
 		type="button"
-		on:click={playClickSound}
+		onclick={playClickSound}
 		class="mx-auto block cursor-pointer border-none bg-transparent p-0 transition focus:outline-none "
 		aria-label="Get a random software fact"
 	>
@@ -107,7 +94,7 @@
 	<!-- Contact Form Container -->
 	<div class="mx-auto w-full max-w-5xl rounded-xl border-4 border-[#6e6d72] bg-white p-4 shadow-lg">
 		<div class="rounded-lg p-4 md:p-6">
-			<form on:submit={handleSubmit} class="space-y-6">
+			<form onsubmit={handleSubmit} class="space-y-6">
 				<!-- Title -->
 
 

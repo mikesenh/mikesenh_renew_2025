@@ -81,8 +81,7 @@
     src="/project/toys/toys-cart.webp"
     alt=""
   />
-  <p class="my-10 text-lg">
-    
+  <p class="my-10 text-lg"></p>
 
 </div>
 

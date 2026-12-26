@@ -1,10 +1,11 @@
 <script lang="ts">
-	let isOpen = false;
+	let isOpen = $state(false);
 
-    let logoSrc = "/base/machines.webp";
+    let logoSrc = $state("/base/machines.webp");
     let sound: HTMLAudioElement | undefined;
     import GlobalMarginX from "./GlobalMarginX.svelte";
-    import { page } from '$app/stores';
+    import { page } from '$app/state';
+    import { resolve } from '$app/paths';
 
 
     // Load the sound file when the window is available
@@ -36,12 +37,12 @@
 	<div class="text-xl">
         <div class="flex items-center">
       <a
-        href="/"
-        on:click={playClickSound}
-        on:mouseover={handleMouseOver}
-        on:mouseout={handleMouseOut}
-        on:focus={handleMouseOver}
-        on:blur={handleMouseOut}
+        href={resolve('/')}
+        onclick={playClickSound}
+        onmouseover={handleMouseOver}
+        onmouseout={handleMouseOut}
+        onfocus={handleMouseOver}
+        onblur={handleMouseOut}
         class="p-0 border-none bg-transparent cursor-pointer h-20 w-auto mr-2 transition-all duration-300 flex items-center"
         aria-label="Home"
       >
@@ -51,7 +52,7 @@
   class="hidden md:block h-20 w-auto mr-2 transition-all duration-300 pointer-events-none"
 />
       </a>
-      <a href="/">
+      <a href={resolve('/')}>
       <span class="text-xl md:text-2xl font-semibold">mikesenh.com</span>
       </a>
     </div>
@@ -60,7 +61,7 @@
 
 	<!-- Desktop Menu -->
 		<div class="hidden lg:flex justify-center gap-6 p-6 mt-2">
-        <a href="/about" on:click={playClickSound}  class:underline={$page.url.pathname === '/about'} class="flex flex-col items-center hover:scale-105 transition active:scale-95 cursor-pointer">
+        <a href={resolve('/about')} onclick={playClickSound} class={['flex flex-col items-center hover:scale-105 transition active:scale-95 cursor-pointer', { underline: page.url.pathname === '/about' }]}>
             <img
               src="/home/aboutme_icon_1x.webp"
               alt="About Me Icon"
@@ -69,15 +70,15 @@
             />
             <span class="text-lg font-medium">About Mike</span>
           </a>
-        <a href="/portfolio" on:click={playClickSound} class:underline={$page.url.pathname === '/portfolio'} class="flex flex-col items-center transition hover:scale-105 active:scale-95">
+        <a href={resolve('/portfolio')} onclick={playClickSound} class={['flex flex-col items-center transition hover:scale-105 active:scale-95', { underline: page.url.pathname === '/portfolio' }]}>
           <img src="/home/portfolio_icon_1x.webp" alt="Portfolio Icon" class="w-16 mb-2 object-contain" />
           <span class="text-lg font-medium">Work/Projects</span>
         </a>
-        <!-- <a href="/services" on:click={playClickSound} class:underline={$page.url.pathname === '/services'} class="flex flex-col items-center transition hover:scale-105 active:scale-95">
+        <!-- <a href="/services" onclick={playClickSound} class:underline={page.url.pathname === '/services'} class="flex flex-col items-center transition hover:scale-105 active:scale-95">
           <img src="/home/services_icon_1x.webp" alt="Services Icon" class="w-16 mb-2 object-contain" />
           <span class="text-lg font-medium">Services/Skills</span>
         </a> -->
-        <a href="/contact" on:click={playClickSound} class:underline={$page.url.pathname === '/contact'} class="flex flex-col items-center transition hover:scale-105 active:scale-95">
+        <a href={resolve('/contact')} onclick={playClickSound} class={['flex flex-col items-center transition hover:scale-105 active:scale-95', { underline: page.url.pathname === '/contact' }]}>
           <img src="/home/contact_icon_1x.webp" alt="Contact Icon" class="w-16 mb-2 object-contain" />
           <span class="text-lg font-medium">Contact Me</span>
         </a>
@@ -86,7 +87,7 @@
 	<!-- Hamburger Button (Mobile) -->
   <button
     class="lg:hidden flex flex-col gap-1"
-    on:click={() => (isOpen = !isOpen)}
+    onclick={() => (isOpen = !isOpen)}
     aria-label="Toggle navigation menu"
   >
     <span class="block w-6 h-0.5 bg-black"></span>
@@ -98,10 +99,10 @@
 <!-- Mobile Menu -->
 {#if isOpen}
 	<div class="lg:hidden flex flex-col px-2 space-y-2">
-		<a href="/about" class="hover:text-gray-300">About Me</a>
-		<a href="/portfolio" class="hover:text-gray-300">Portfolio</a>
+		<a href={resolve('/about')} class="hover:text-gray-300">About Me</a>
+		<a href={resolve('/portfolio')} class="hover:text-gray-300">Portfolio</a>
 		<!-- <a href="/" class="hover:text-gray-300">Services</a> -->
-    <a href="/contact" class="hover:text-gray-300">Contact</a>
+    <a href={resolve('/contact')} class="hover:text-gray-300">Contact</a>
 	</div>
 {/if}
 </GlobalMarginX>

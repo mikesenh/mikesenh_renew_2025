@@ -12,14 +12,14 @@
     <span class="self-start mt-5 mx-2">
       <h2 class="text-2xl font-semibold">Objective</h2>
       <p class="text-lg">
-        For this project, I created Wildwood Mandalas, a coloring book designed to push my illustration skills to a more professional level. The goal was to challenge myself, explore my creative potential, and produce a polished piece that showcases my abilities. Over the course of three months, I immersed myself in the world of digital illustration, learning new techniques and refining my craft. This project not only allowed me to grow as an artist but also proved to myself that I can bring ambitious ideas to life.
+        For this project, I created&nbsp;Wildwood Mandalas, a coloring book designed to push my illustration skills to a more professional level. The goal was to challenge myself, explore my creative potential, and produce a polished piece that showcases my abilities. Over the course of three months, I immersed myself in the world of digital illustration, learning new techniques and refining my craft. This project not only allowed me to grow as an artist but also proved to myself that I can bring ambitious ideas to life.
       </p>
     </span>
     <span class="self-start mt-5 pr-10 mx-3">
       <h2 class="text-2xl font-semibold">Services</h2>
       <p class="text-lg">
         Illustration<br />
-        Graphic Design<br />
+        Graphic&nbsp;Design<br />
         Branding<br />
       </p>
     </span>
@@ -109,7 +109,7 @@
         <h3 class="text-3xl font-semibold">Takeaway</h3>
       </div>
       <p class="my-5">
-        This project taught me to trust my skills and embrace confidence in my abilities. I realized that striving for perfection can sometimes hold me back, and that letting go of that pressure allows me to grow and create more freely. Drawing has always been a passion of mine, and Wildwood Mandalas became a powerful way to express that love while showcasing my ability to tackle detailed, intricate work. <br> <br> Through this process, I proved to myself that I can take on projects requiring precision, custom patterns, and a high level of detail—and see them through to completion. The results speak for themselves, and that was ultimately the core objective of this project: to demonstrate what I’m capable of creating with my own hands. Moving forward, I’ll carry this confidence into future endeavors, remembering that growth comes from doing, not from waiting for things to be perfect.
+        This project taught me to trust my skills and embrace confidence in my abilities. I realized that striving for perfection can sometimes hold me back, and that letting go of that pressure allows me to grow and create more freely. Drawing has always been a passion of mine, and&nbsp;Wildwood Mandalas&nbsp;became a powerful way to express that love while showcasing my ability to tackle detailed, intricate work. <br> <br> Through this process, I proved to myself that I can take on projects requiring precision, custom patterns, and a high level of detail—and see them through to completion. The results speak for themselves, and that was ultimately the core objective of this project: to demonstrate what I’m capable of creating with my own hands. Moving forward, I’ll carry this confidence into future endeavors, remembering that growth comes from doing, not from waiting for things to be perfect.
       </p>
     </span>
   </div>

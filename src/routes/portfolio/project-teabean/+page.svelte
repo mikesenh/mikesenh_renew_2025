@@ -19,8 +19,8 @@
       <h2 class="text-2xl font-semibold">Services</h2>
       <p class="text-lg">
         Illustration<br />
-        Graphic Design<br />
-        3D Rendering<br />
+        Graphic&nbsp;Design<br />
+        3D&nbsp;Rendering<br />
       </p>
     </span>
   </div>

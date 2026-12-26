@@ -4,20 +4,6 @@
 
 
 	import DisplayProjectSlide from '../../components/DisplayProjectSlide.svelte';
-
-let sound: HTMLAudioElement | undefined;
-
-// Runs only in the browser
-if (typeof window !== "undefined" && typeof Audio !== "undefined") {
-	sound = new Audio("/sounds/click.mp3");
-}
-
-export function playClickSound(): void {
-	if (sound) {
-		sound.currentTime = 0;
-		void sound.play(); // void to ignore the returned Promise
-	}
-}
 </script>
 
 <GlobalMarginX>

@@ -2,7 +2,7 @@
     import Typewriter from 'svelte-typewriter';
     import Navbar from '../../components/Navbar.svelte';
     import Footer from '../../components/Footer.svelte';
-  let imgSrc = "base/mikesenh_logo.webp";
+  let imgSrc = $state("base/mikesenh_logo.webp");
 
   function handleMouseEnter() {
     imgSrc = "base/move-mikesenh_logo.webp";
@@ -19,14 +19,7 @@ if (typeof window !== "undefined" && typeof Audio !== "undefined") {
 	sound = new Audio("/sounds/click.mp3");
 }
 
-export function playClickSound(): void {
-	if (sound) {
-		sound.currentTime = 0;
-		void sound.play(); // void to ignore the returned Promise
-	}
-}
-
-let fact = "Thanks! You’ve officially made it onto my “very important humans” list 🎉";
+let fact = $state("Thanks! You’ve officially made it onto my “very important humans” list 🎉");
 
  function changeFact() {
     const randomNumber = Math.floor(Math.random() * 5) + 1;
@@ -73,10 +66,9 @@ let fact = "Thanks! You’ve officially made it onto my “very important humans
   <button
   type="button"
   class="p-0 border-none bg-transparent"
-  on:mouseenter={handleMouseEnter}
-  on:mouseleave={handleMouseLeave}
-  on:click={playClickSound}
-  on:click={handleClick}
+  onmouseenter={handleMouseEnter}
+  onmouseleave={handleMouseLeave}
+  onclick={handleClick}
   aria-label="Logo"
 >
   <img
@@ -90,6 +82,7 @@ let fact = "Thanks! You’ve officially made it onto my “very important humans
 </div>
 <div class="h-24">
 
+    <!-- eslint-disable-next-line svelte/no-at-html-tags -- only ever one of the fixed strings above -->
     <p class="text-2xl mx-5 mt-6 sm:mx-20 text-center"> {@html fact} </p>
   ‎ ‎
   <Typewriter mode="loopOnce" cursor={false} element="span">
